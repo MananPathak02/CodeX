@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AI Floating Assistant",
+  "version": "1.0",
+  "description": "Floating AI Assistant Extension",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "icons": {
+    "16": "icon1.png",
+    "48": "icon1.png",
+    "128": "icon1.png"
+  }
+}
