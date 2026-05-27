@@ -1,17 +1,4 @@
-(function () {
 
-  if (document.getElementById("ai-root")) return;
-
-  // ROOT
-  const root = document.createElement("div");
-
-  root.id = "ai-root";
-
-  document.body.appendChild(root);
-
-  const shadow = root.attachShadow({
-    mode: "open",
-  });
 
   // FLOATING BUTTON
   const button = document.createElement("div");
@@ -250,12 +237,11 @@
 
   `;
 
-  shadow.appendChild(style);
+document.body.appendChild(style);
 
-  shadow.appendChild(button);
+document.body.appendChild(button);
 
-  shadow.appendChild(popup);
-
+document.body.appendChild(popup);
   // TOGGLE POPUP
   button.onclick = () => {
 
@@ -267,36 +253,36 @@
   };
 
   // CLOSE
-  shadow.getElementById("close").onclick = () => {
+  document.getElementById("close").onclick = () => {
 
     popup.style.display = "none";
 
   };
 
   // SELECTED TEXT
-  shadow.getElementById("selected").onclick = () => {
+  document.getElementById("selected").onclick = () => {
 
     const selected = window.getSelection().toString();
 
-    shadow.getElementById("input").value = selected;
+    document.getElementById("input").value = selected;
 
   };
 
   // TRANSPARENCY
-  shadow.getElementById("opacity-slider").oninput = (e) => {
+  document.getElementById("opacity-slider").oninput = (e) => {
 
     popup.style.opacity = e.target.value / 100;
 
   };
 
   // ASK AI
-  shadow.getElementById("ask").onclick = async () => {
+  document.getElementById("ask").onclick = async () => {
 
     const input =
-      shadow.getElementById("input").value;
+      document.getElementById("input").value;
 
     const responseBox =
-      shadow.getElementById("response");
+      document.getElementById("response");
 
     if (!input) {
 
@@ -401,4 +387,3 @@
 
   });
 
-})();
